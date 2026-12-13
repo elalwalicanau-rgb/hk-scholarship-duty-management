@@ -1,0 +1,23 @@
+﻿services:
+  - type: web
+    name: hk-scholarship-duty-management
+    runtime: node
+    plan: free
+    buildCommand: unzip -oq source-code.zip -d . && npm ci
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_NAME
+        value: hk.sid
+      - key: DUTY_HOURS_REQUIRE_VERIFICATION
+        value: "true"
+      - key: STUDENT_SELF_ATTENDANCE_ENABLED
+        value: "false"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+
